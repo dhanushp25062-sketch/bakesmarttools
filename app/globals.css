@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* DEFAULT THEME */
+:root {
+  --background: #f8f5f1;
+  --foreground: #242321;
+  --card: #ffffff;
+  --primary: #a95735;
+  --border: #eadfd6;
+  --surface: #fbfaf8;
+}
+
+/* CLASSIC THEME */
+:root[data-theme="classic"] {
+  --background: #f8f5f1;
+  --foreground: #242321;
+  --card: #ffffff;
+  --primary: #a95735;
+  --border: #eadfd6;
+  --surface: #fbfaf8;
+}
+
+/* PROFESSIONAL THEME - UNCHANGED */
+:root[data-theme="professional"] {
+  --background: #edf2f8;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --primary: #24476b;
+  --border: #d4dfec;
+  --surface: #e3ebf5;
+}
+
+/* ELEGANT THEME */
+:root[data-theme="elegant"] {
+  --background: #f3edf4;
+  --foreground: #392b40;
+  --card: #ffffff;
+  --primary: #89618f;
+  --border: #e2d4e5;
+  --surface: #eae0ed;
+}
+
+/* DARK THEME */
+:root[data-theme="dark"] {
+  --background: #171717;
+  --foreground: #f5f5f5;
+  --card: #262626;
+  --primary: #d28a62;
+  --border: #404040;
+  --surface: #333333;
+}
+
+/* TAILWIND THEME */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* BODY */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ELEGANT IMAGE BACKGROUND */
+html[data-theme="elegant"] body {
+  background-image:
+    linear-gradient(
+      rgba(255, 250, 255, 0.25),
+      rgba(255, 250, 255, 0.25)
+    ),
+    url("/elegant-bakery.png") !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* ELEGANT SETTINGS PAGE */
+html[data-theme="elegant"] main {
+  background: transparent !important;
+  color: #392b40 !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ELEGANT HEADINGS */
+html[data-theme="elegant"] main h1,
+html[data-theme="elegant"] main h2,
+html[data-theme="elegant"] main h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  letter-spacing: 0.3px;
+  color: #392b40 !important;
+}
+
+/* ELEGANT TOP HEADER TEXT */
+html[data-theme="elegant"] main > div > div:first-child h1 {
+  color: #392b40 !important;
+}
+
+html[data-theme="elegant"] main > div > div:first-child p,
+html[data-theme="elegant"] main > div > div:first-child span {
+  color: #5d4760 !important;
+}
+
+/* ELEGANT HERO HEADING */
+html[data-theme="elegant"] main > div > div:nth-child(2) h2 {
+  color: #fff8f2 !important;
+}
+
+/* ELEGANT CARD TEXT */
+html[data-theme="elegant"] main section {
+  color: #5d0e84 !important;
+}
+
+html[data-theme="elegant"] main section p,
+html[data-theme="elegant"] main section label {
+  color: #765b78 !important;
+}
+
+/* ELEGANT BUTTON TEXT */
+html[data-theme="elegant"] main button h3,
+html[data-theme="elegant"] main button p {
+  color: #6b3e81 !important;
+}
+/* =====================================================
+   ORDERS PAGE — THEME SUPPORT
+   Professional theme remains unchanged.
+===================================================== */
+
+/* Main page background and text */
+html[data-theme="classic"] main,
+html[data-theme="elegant"] main,
+html[data-theme="dark"] main {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* White cards, sidebars and headers */
+html[data-theme="classic"] main [class*="bg-white"],
+html[data-theme="elegant"] main [class*="bg-white"],
+html[data-theme="dark"] main [class*="bg-white"] {
+  background-color: var(--card);
+}
+
+/* Borders */
+html[data-theme="classic"] main [class*="border-[#e7e0d8]"],
+html[data-theme="classic"] main [class*="border-[#eadfd6]"],
+html[data-theme="classic"] main [class*="border-[#eee8e2]"],
+html[data-theme="elegant"] main [class*="border-[#e7e0d8]"],
+html[data-theme="elegant"] main [class*="border-[#eadfd6]"],
+html[data-theme="elegant"] main [class*="border-[#eee8e2]"],
+html[data-theme="dark"] main [class*="border-[#e7e0d8]"],
+html[data-theme="dark"] main [class*="border-[#eadfd6]"],
+html[data-theme="dark"] main [class*="border-[#eee8e2]"] {
+  border-color: var(--border);
+}
+
+/* Primary dark backgrounds */
+html[data-theme="classic"] main [class*="bg-[#242321]"],
+html[data-theme="elegant"] main [class*="bg-[#242321]"],
+html[data-theme="dark"] main [class*="bg-[#242321]"] {
+  background-color: var(--primary);
+}
+
+/* Primary text and accent colors */
+html[data-theme="classic"] main [class*="text-[#a95735]"],
+html[data-theme="elegant"] main [class*="text-[#a95735]"],
+html[data-theme="dark"] main [class*="text-[#a95735]"] {
+  color: var(--primary);
+}
+
+/* Light surface backgrounds */
+html[data-theme="classic"] main [class*="bg-[#f5f1ec]"],
+html[data-theme="classic"] main [class*="bg-[#f7eee7]"],
+html[data-theme="classic"] main [class*="bg-[#fbfaf8]"],
+html[data-theme="classic"] main [class*="bg-[#f5eee8]"],
+html[data-theme="classic"] main [class*="bg-[#f8f5f1]"],
+html[data-theme="elegant"] main [class*="bg-[#f5f1ec]"],
+html[data-theme="elegant"] main [class*="bg-[#f7eee7]"],
+html[data-theme="elegant"] main [class*="bg-[#fbfaf8]"],
+html[data-theme="elegant"] main [class*="bg-[#f5eee8]"],
+html[data-theme="elegant"] main [class*="bg-[#f8f5f1]"],
+html[data-theme="dark"] main [class*="bg-[#f5f1ec]"],
+html[data-theme="dark"] main [class*="bg-[#f7eee7]"],
+html[data-theme="dark"] main [class*="bg-[#fbfaf8]"],
+html[data-theme="dark"] main [class*="bg-[#f5eee8]"],
+html[data-theme="dark"] main [class*="bg-[#f8f5f1]"] {
+  background-color: var(--surface);
+}
+
+/* Inputs and dropdowns */
+html[data-theme="classic"] main input,
+html[data-theme="classic"] main select,
+html[data-theme="classic"] main textarea,
+html[data-theme="elegant"] main input,
+html[data-theme="elegant"] main select,
+html[data-theme="elegant"] main textarea,
+html[data-theme="dark"] main input,
+html[data-theme="dark"] main select,
+html[data-theme="dark"] main textarea {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+/* Input placeholders */
+html[data-theme="dark"] main input::placeholder,
+html[data-theme="dark"] main textarea::placeholder {
+  color: #b5b5b5;
+}
+
+/* General muted text in Dark theme */
+html[data-theme="dark"] main .text-gray-500,
+html[data-theme="dark"] main .text-gray-600,
+html[data-theme="dark"] main .text-gray-400 {
+  color: #c2c2c2;
+}
+
+/* Elegant typography */
+html[data-theme="elegant"] main h1,
+html[data-theme="elegant"] main h2,
+html[data-theme="elegant"] main h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--foreground);
+}
+
+/* Dark theme muted text */
+html[data-theme="dark"] main p.text-gray-500,
+html[data-theme="dark"] main p.text-gray-400,
+html[data-theme="dark"] main label {
+  color: #c2c2c2;
+}
+/* =====================================================
+   ELEGANT THEME — SETTINGS HERO TEXT FIX
+   Only fixes text visibility inside the dark hero card.
+===================================================== */
+
+html[data-theme="elegant"] main [class*="bg-[#242321]"] h2 {
+  color: #fff8f2 !important;
+}
+
+html[data-theme="elegant"] main [class*="bg-[#242321]"] p {
+  color: #f3e8f5 !important;
+}
+
+/* =====================================================
+   DARK THEME — CALENDAR DATE NUMBER FIX
+   Only changes calendar date number visibility.
+===================================================== */
+
+html[data-theme="dark"] main div.grid.grid-cols-7 > button > div:first-child > span:first-child {
+  color: #f5f5f5 !important;
+}
