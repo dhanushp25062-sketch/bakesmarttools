@@ -1,0 +1,14 @@
+﻿[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.bakesmarttools.twa",
+      "sha256_cert_fingerprints": [
+        "8C:37:F0:26:34:04:81:16:66:93:7A:E5:4C:06:BA:23:C9:73:C0:BE:1F:15:6E:62:1F:1E:ED:6E:21:8A:DF:CD"
+      ]
+    }
+  }
+]
