@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "./lib/LanguageProvider";
 import { ThemeProvider } from "./lib/ThemeProvider";
 import AuthGuard from "./components/AuthGuard";
+import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,6 +51,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ServiceWorkerRegister />
         <ThemeProvider>
           <LanguageProvider>
             <AuthGuard>{children}</AuthGuard>
